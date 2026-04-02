@@ -1,0 +1,23 @@
+{
+  "name": "@companion-engine/cli",
+  "version": "1.0.0",
+  "description": "命令行工具",
+  "type": "module",
+  "bin": {
+    "companion": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean"
+  },
+  "dependencies": {
+    "@companion-engine/core": "*",
+    "@companion-engine/sprites": "*",
+    "@companion-engine/searcher": "*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}
