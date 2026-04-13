@@ -40,10 +40,27 @@ cd companion-engine
 # 安装依赖
 npm install
 
+# 先构建 workspace 包（core / sprites / searcher）
+npm run build
+
 # 启动前端开发服务器
 npm run dev -w @companion-engine/web
+```
 
-# 访问 http://localhost:5173
+默认访问 `http://localhost:5173`。如果该端口被占用，Vite 会自动切换到其他端口，请以终端输出为准。
+
+**为什么要先执行 `npm run build`？**
+
+这是一个 monorepo，`@companion-engine/web` 依赖 `@companion-engine/core`、`@companion-engine/sprites`、`@companion-engine/searcher` 这几个 workspace 包。它们当前在 `package.json` 中的入口都指向各自的 `dist` 构建产物，因此如果还没有先 build，就会出现类似下面的错误：
+
+```bash
+Failed to resolve entry for package "@companion-engine/searcher"
+```
+
+如果你修改了这些底层包的源码，也需要重新执行一次：
+
+```bash
+npm run build
 ```
 
 **前端功能**：

@@ -1,5 +1,4 @@
-import { useMemo } from 'react'
-import { getSearchInfo, type SearchCriteria } from '@companion-engine/searcher'
+import { type SearchCriteria } from '@companion-engine/searcher'
 import { SPECIES, RARITIES, EYES, HATS } from '@companion-engine/core'
 
 interface SearchFormProps {
